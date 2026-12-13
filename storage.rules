@@ -1,0 +1,41 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function: Memeriksa apakah user sudah login
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function: Memeriksa kepemilikan UID
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Helper function: Memeriksa file adalah gambar valid dan ukuran <= 5MB
+    function isValidImage() {
+      return request.resource.contentType.matches('image/.*')
+          && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Folder foto profil user (users/{uid}/profile/profile.jpg)
+    match /users/{uid}/profile/{fileName} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid) && isValidImage();
+      allow delete: if isOwner(uid);
+    }
+
+    // Folder foto pemindaian ikan (users/{uid}/scans/{scanId}.jpg)
+    match /users/{uid}/scans/{fileName} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid) && isValidImage();
+      allow delete: if isOwner(uid);
+    }
+
+    // Blokir akses folder lain secara default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

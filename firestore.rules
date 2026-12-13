@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function: Memeriksa apakah user sudah login
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function: Memeriksa apakah UID sesuai dengan pemilik data
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Koleksi User Data (Private per-User)
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Sub-koleksi Riwayat Scan (users/{uid}/scans/{scanId})
+      match /scans/{scanId} {
+        allow read, write, delete: if isOwner(uid);
+      }
+
+      // Sub-koleksi Album Koleksi (users/{uid}/albums/{albumId})
+      match /albums/{albumId} {
+        allow read, write, delete: if isOwner(uid);
+
+        // Sub-koleksi Item Ikan di dalam Album
+        match /items/{itemId} {
+          allow read, write, delete: if isOwner(uid);
+        }
+      }
+    }
+
+    // Koleksi Global Spesies Ikan (Katalog Terbuka Baca untuk Pengguna Terautentikasi)
+    match /fish_species/{speciesId} {
+      allow read: if isAuthenticated();
+      allow write: if false; // Hanya dikelola oleh Admin backend
+    }
+
+    // Blokir semua akses lain secara default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

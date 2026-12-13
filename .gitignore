@@ -1,0 +1,65 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+*.db
+*.sqlite
+*.sqlite3
+
+# Firebase Config (Dikecualikan demi keamanan repository)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+
+# Archives
+*.zip
+
+# IntelliJ / IDE
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Flutter/Dart/Pub & Platform Caches
+**/doc/api/
+**/ios/Flutter/.last_build_id
+**/ephemeral/
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Android Gradle & Build Artifacts
+android/.gradle/
+android/.kotlin/
+android/app/build/
+android/build/
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# iOS Pods & Symlinks
+ios/Pods/
+ios/.symlinks/
+ios/build/
