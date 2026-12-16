@@ -134,7 +134,7 @@ class ProfileScreen extends StatelessWidget {
                   _buildMenuItem(
                     icon: Icons.biotech_rounded,
                     title: 'Informasi Model AI',
-                    subtitle: 'Gemini Flash AI',
+                    subtitle: 'Gemini Multi-Model',
                     onTap: () => context.push(AppRoutes.settings),
                   ),
                   const Divider(
@@ -161,7 +161,7 @@ class ProfileScreen extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             const Text(
-              'Mesin AI: Gemini 1.5 Flash',
+              'Mesin AI: Gemini Multi-Model',
               style: TextStyle(fontSize: 10, color: AppColors.textLight),
             ),
             const SizedBox(height: 24),
